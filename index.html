@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <button onclick="getJoke()">Get Joke</button>
+  <p id="joke"></p>
+
+  <script>
+    function getJoke() {
+      fetch('https://official-joke-api.appspot.com/random_joke')
+        .then(response => response.json())
+        .then(data => {
+          document.getElementById('joke').innerText = data.setup + " - " + data.punchline;
+        });
+    }
+  </script>
+</body>
+</html>
